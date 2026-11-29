@@ -41,4 +41,10 @@ class StyleManager {
     fontSize: 15,
     color: Color.fromARGB(255, 248, 248, 248),
   );
+
+  static final topBarIconSelected = Colors.orange[900];
+  static final topBarTabSelected = TextStyle(
+    fontSize: 15,
+    color: Colors.orange[900],
+  );
 }

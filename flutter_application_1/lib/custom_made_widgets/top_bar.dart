@@ -56,6 +56,7 @@ class TopBarContainer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDark = ref.watch(isDarkMode);
+    final tabPage = ref.watch(tabIndex);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -94,15 +95,19 @@ class TopBarContainer extends ConsumerWidget {
                     children: [
                       Icon(
                         Icons.picture_as_pdf_rounded,
-                        color: isDark
-                            ? Color.fromARGB(255, 248, 248, 248)
-                            : Colors.black,
+                        color: tabPage == 0
+                            ? StyleManager.topBarIconSelected
+                            : (isDark
+                                  ? Color.fromARGB(255, 248, 248, 248)
+                                  : Colors.black),
                       ),
                       SizedBox(width: SizeManager.small),
                       if (!isCompact)
                         Text(
                           "Resume",
-                          style: isDark
+                          style: tabPage == 0
+                              ? StyleManager.topBarTabSelected
+                              : isDark
                               ? StyleManager.topBarTabDark
                               : StyleManager.topBarTabLight,
                         ),
@@ -120,15 +125,19 @@ class TopBarContainer extends ConsumerWidget {
                     children: [
                       Icon(
                         Icons.note,
-                        color: isDark
-                            ? Color.fromARGB(255, 248, 248, 248)
-                            : Colors.black,
+                        color: tabPage == 1
+                            ? StyleManager.topBarIconSelected
+                            : (isDark
+                                  ? Color.fromARGB(255, 248, 248, 248)
+                                  : Colors.black),
                       ),
                       SizedBox(width: SizeManager.small),
                       if (!isCompact)
                         Text(
                           "Notes",
-                          style: isDark
+                          style: tabPage == 1
+                              ? StyleManager.topBarTabSelected
+                              : isDark
                               ? StyleManager.topBarTabDark
                               : StyleManager.topBarTabLight,
                         ),
@@ -146,15 +155,19 @@ class TopBarContainer extends ConsumerWidget {
                     children: [
                       Icon(
                         Icons.code,
-                        color: isDark
-                            ? Color.fromARGB(255, 248, 248, 248)
-                            : Colors.black,
+                        color: tabPage == 2
+                            ? StyleManager.topBarIconSelected
+                            : (isDark
+                                  ? Color.fromARGB(255, 248, 248, 248)
+                                  : Colors.black),
                       ),
                       SizedBox(width: SizeManager.small),
                       if (!isCompact)
                         Text(
                           "Projects",
-                          style: isDark
+                          style: tabPage == 2
+                              ? StyleManager.topBarTabSelected
+                              : isDark
                               ? StyleManager.topBarTabDark
                               : StyleManager.topBarTabLight,
                         ),
@@ -172,15 +185,19 @@ class TopBarContainer extends ConsumerWidget {
                     children: [
                       Icon(
                         Icons.email,
-                        color: isDark
-                            ? Color.fromARGB(255, 248, 248, 248)
-                            : Colors.black,
+                        color: tabPage == 3
+                            ? StyleManager.topBarIconSelected
+                            : (isDark
+                                  ? Color.fromARGB(255, 248, 248, 248)
+                                  : Colors.black),
                       ),
                       SizedBox(width: SizeManager.small),
                       if (!isCompact)
                         Text(
                           "Contact Me",
-                          style: isDark
+                          style: tabPage == 3
+                              ? StyleManager.topBarTabSelected
+                              : isDark
                               ? StyleManager.topBarTabDark
                               : StyleManager.topBarTabLight,
                         ),
