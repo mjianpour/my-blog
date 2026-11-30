@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/custom_made_widgets/note_tag.dart';
 import 'package:flutter_application_1/custom_made_widgets/note_thumbnail.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
+import 'package:flutter_application_1/src/style_manager.dart';
 
 class NotesViewer extends StatelessWidget {
   const NotesViewer({super.key});
 
   static const double cardPadding = SizeManager.small;
   static const double cardWidth = SizeManager.large * 13;
+
+  static const List<String> tags = [
+    "# QM",
+    "# Introduction",
+    "# Undergraduate",
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -28,21 +36,31 @@ class NotesViewer extends StatelessWidget {
             child: NoteThumbnail(documentWidth: cardWidth * 0.3),
           ),
           SizedBox(width: SizeManager.small),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("Introduction to Quantum Mechanics.pdf"),
-              Text("Physics"),
-              Container(
-                width: SizeManager.large * 2,
-                height: SizeManager.medium * 1.5,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(SizeManager.small),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Introduction to Quantum Mechanics.pdf",
+                  softWrap: true,
+                  style: StyleManager.noteTitleLightMode,
                 ),
-                child: Text("# QM"),
-              ),
-            ],
+                Text(
+                  "Subject: Physics",
+                  style: StyleManager.noteDescriptionLightMode,
+                ),
+                SizedBox(
+                  height: SizeManager.large,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: tags.length,
+                    separatorBuilder: (_, __) =>
+                        SizedBox(width: SizeManager.tiny),
+                    itemBuilder: (context, i) => NoteTag(label: tags[i]),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

@@ -17,8 +17,22 @@ class _NoteThumbnailState extends State<NoteThumbnail> {
     return Stack(
       alignment: Alignment.topRight,
       children: [
-        CustomPaint(size: Size(w, 1.35 * w), painter: const BottomSheet()),
-        CustomPaint(size: Size(w * 0.3, w * 0.3), painter: const FoldedSheet()),
+        SizedBox(
+          width: w,
+          height: w * 2,
+          child: CustomPaint(
+            size: Size(w, 1.35 * w),
+            painter: const BottomSheet(),
+          ),
+        ),
+        SizedBox(
+          width: w * 0.3,
+          height: w * 0.3,
+          child: CustomPaint(
+            size: Size(w * 0.3, w * 0.3),
+            painter: const FoldedSheet(),
+          ),
+        ),
       ],
     );
   }

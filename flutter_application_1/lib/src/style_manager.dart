@@ -47,4 +47,14 @@ class StyleManager {
     fontSize: 15,
     color: Colors.orange[900],
   );
+
+  static final noteTitleLightMode = TextStyle(
+    color: Colors.black,
+    fontSize: 16,
+  );
+
+  static final noteDescriptionLightMode = TextStyle(
+    color: const Color.fromARGB(255, 38, 38, 38),
+    fontSize: 16,
+  );
 }
