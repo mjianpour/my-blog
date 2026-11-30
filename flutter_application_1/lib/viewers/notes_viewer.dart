@@ -6,7 +6,6 @@ import 'package:flutter_application_1/providers/theme_provider.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
 import 'package:flutter_application_1/src/style_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pdfx/pdfx.dart';
 
 class NotesViewer extends ConsumerWidget {
   const NotesViewer({super.key});
@@ -23,9 +22,7 @@ class NotesViewer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDark = ref.watch(isDarkMode);
-    final pdfPinchController = PdfControllerPinch(
-      document: PdfDocument.openAsset('assets/sample.pdf'),
-    );
+
     return Container(
       width: cardWidth,
       height: cardWidth / 2,
