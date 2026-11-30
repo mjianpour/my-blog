@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/buttons/download_button.dart';
 import 'package:flutter_application_1/custom_made_widgets/note_tag.dart';
 import 'package:flutter_application_1/custom_made_widgets/note_thumbnail.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
@@ -39,6 +40,7 @@ class NotesViewer extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   "Introduction to Quantum Mechanics.pdf",
@@ -50,7 +52,7 @@ class NotesViewer extends StatelessWidget {
                   style: StyleManager.noteDescriptionLightMode,
                 ),
                 SizedBox(
-                  height: SizeManager.large,
+                  height: SizeManager.large * 0.9,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: tags.length,
@@ -59,6 +61,7 @@ class NotesViewer extends StatelessWidget {
                     itemBuilder: (context, i) => NoteTag(label: tags[i]),
                   ),
                 ),
+                NoteDownloadButton(),
               ],
             ),
           ),

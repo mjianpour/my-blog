@@ -50,11 +50,11 @@ class StyleManager {
 
   static final noteTitleLightMode = TextStyle(
     color: Colors.black,
-    fontSize: 16,
+    fontSize: 17,
   );
 
   static final noteDescriptionLightMode = TextStyle(
     color: const Color.fromARGB(255, 38, 38, 38),
-    fontSize: 16,
+    fontSize: 14,
   );
 }
