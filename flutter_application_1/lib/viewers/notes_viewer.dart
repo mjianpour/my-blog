@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/buttons/download_button.dart';
 import 'package:flutter_application_1/custom_made_widgets/note_tag.dart';
 import 'package:flutter_application_1/custom_made_widgets/note_thumbnail.dart';
+import 'package:flutter_application_1/providers/theme_provider.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
 import 'package:flutter_application_1/src/style_manager.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class NotesViewer extends StatelessWidget {
+class NotesViewer extends ConsumerWidget {
   const NotesViewer({super.key});
 
   static const double cardPadding = SizeManager.small;
@@ -18,13 +20,16 @@ class NotesViewer extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isDark = ref.watch(isDarkMode);
     return Container(
       width: cardWidth,
       height: cardWidth / 2,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.grey,
+        color: isDark
+            ? const Color.fromARGB(255, 35, 35, 35)
+            : const Color.fromARGB(255, 232, 232, 232),
         borderRadius: BorderRadius.circular(SizeManager.large),
       ),
       padding: const EdgeInsets.all(cardPadding),
@@ -45,11 +50,15 @@ class NotesViewer extends StatelessWidget {
                 Text(
                   "Introduction to Quantum Mechanics.pdf",
                   softWrap: true,
-                  style: StyleManager.noteTitleLightMode,
+                  style: isDark
+                      ? StyleManager.noteTitleDarkMode
+                      : StyleManager.noteTitleLightMode,
                 ),
                 Text(
                   "Subject: Physics",
-                  style: StyleManager.noteDescriptionLightMode,
+                  style: isDark
+                      ? StyleManager.noteDescriptionDarkMode
+                      : StyleManager.noteDescriptionLightMode,
                 ),
                 SizedBox(
                   height: SizeManager.large * 0.9,
@@ -61,7 +70,7 @@ class NotesViewer extends StatelessWidget {
                     itemBuilder: (context, i) => NoteTag(label: tags[i]),
                   ),
                 ),
-                NoteDownloadButton(),
+                NoteDownloadButton(isDark: isDark),
               ],
             ),
           ),

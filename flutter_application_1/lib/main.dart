@@ -82,7 +82,7 @@ class _MainAppState extends ConsumerState<MainApp> {
                         },
                         children: [
                           SingleChildScrollView(child: ResumePage()),
-                          Notes(),
+                          SingleChildScrollView(child: Notes()),
                           Projects(),
                           ContactMe(),
                         ],

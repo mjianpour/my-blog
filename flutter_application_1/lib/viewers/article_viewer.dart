@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/articles_and_windows/my_resume.dart';
 import 'package:flutter_application_1/providers/theme_provider.dart';
+import 'package:flutter_application_1/src/color_manager.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
 import 'package:flutter_application_1/src/style_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,7 +136,7 @@ class Component {
           child: Container(
             decoration: BoxDecoration(
               color: isDark
-                  ? const Color.fromARGB(255, 0, 8, 14)
+                  ? ColorManager.darkBlueCardBackground
                   : const Color.fromARGB(255, 249, 249, 249),
               borderRadius: BorderRadius.circular(SizeManager.large),
               boxShadow: [

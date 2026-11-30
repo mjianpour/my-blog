@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/src/color_manager.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
 
 class NoteTag extends StatelessWidget {
@@ -11,7 +10,7 @@ class NoteTag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: ColorManager.noteCardTag,
+        color: const Color.fromARGB(255, 203, 203, 203),
         borderRadius: BorderRadius.circular(SizeManager.large),
       ),
       padding: const EdgeInsets.symmetric(

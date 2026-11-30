@@ -52,9 +52,15 @@ class StyleManager {
     color: Colors.black,
     fontSize: 17,
   );
+  static final noteTitleDarkMode = TextStyle(color: Colors.white, fontSize: 17);
 
   static final noteDescriptionLightMode = TextStyle(
     color: const Color.fromARGB(255, 38, 38, 38),
+    fontSize: 14,
+  );
+
+  static final noteDescriptionDarkMode = TextStyle(
+    color: const Color.fromARGB(255, 179, 179, 179),
     fontSize: 14,
   );
 }
