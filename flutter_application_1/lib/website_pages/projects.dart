@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/viewers/project_viewer.dart';
 
 class Projects extends StatefulWidget {
   const Projects({super.key});
@@ -11,6 +10,8 @@ class Projects extends StatefulWidget {
 class _ProjectsState extends State<Projects> {
   @override
   Widget build(BuildContext context) {
-    return Center(child: const ProjectViewer());
+    return Center(
+      child: const Text("Projects Page", style: TextStyle(fontSize: 24)),
+    );
   }
 }
