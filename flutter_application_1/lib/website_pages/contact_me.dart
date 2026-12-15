@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/buttons/send_button.dart';
 import 'package:flutter_application_1/custom_made_widgets/text_input_field.dart';
 import 'package:flutter_application_1/providers/theme_provider.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
@@ -77,6 +78,15 @@ class _ContactMeState extends ConsumerState<ContactMe> {
                       ),
                     ),
                   ),
+                ),
+                const SizedBox(height: SizeManager.medium),
+                Row(
+                  children: [
+                    Expanded(
+                      child: const SizedBox(),
+                    ), // Spacer to push the button to the right
+                    SendButton(),
+                  ],
                 ),
                 const SizedBox(height: SizeManager.large),
               ],
