@@ -42,10 +42,10 @@ class StyleManager {
     color: Color.fromARGB(255, 248, 248, 248),
   );
 
-  static final topBarIconSelected = Colors.orange[900];
+  static final topBarIconSelected = const Color.fromARGB(255, 12, 0, 230);
   static final topBarTabSelected = TextStyle(
     fontSize: 15,
-    color: Colors.orange[900],
+    color: const Color.fromARGB(255, 12, 0, 230),
   );
 
   static final noteTitleLightMode = TextStyle(
@@ -66,4 +66,24 @@ class StyleManager {
 
   static final darkModeContainer = const Color.fromARGB(255, 35, 35, 35);
   static final lightModeContainer = const Color.fromARGB(255, 232, 232, 232);
+
+  static final leftTextStyleLightMode = TextStyle(
+    color: Colors.black,
+    fontSize: 16,
+  );
+
+  static final leftTextStyleDarkMode = TextStyle(
+    color: Colors.white,
+    fontSize: 16,
+  );
+
+  static final hintTextStyleLightMode = TextStyle(
+    color: Colors.grey[600],
+    fontSize: 16,
+  );
+
+  static final hintTextStyleDarkMode = TextStyle(
+    color: Colors.grey[400],
+    fontSize: 16,
+  );
 }

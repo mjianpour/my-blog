@@ -29,13 +29,26 @@ class TextInputWidget extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: SizeManager.medium),
-            child: Text(leftText), // or keep a TextField here, but not const
+            child: Text(
+              leftText,
+              style: isDarkMode
+                  ? StyleManager.leftTextStyleDarkMode
+                  : StyleManager.leftTextStyleLightMode,
+            ), // or keep a TextField here, but not const
           ),
           Expanded(
             child: TextField(
+              style: isDarkMode
+                  ? StyleManager
+                        .hintTextStyleDarkMode // e.g. TextStyle(color: Colors.white)
+                  : StyleManager
+                        .hintTextStyleLightMode, // e.g. TextStyle(color: Colors.black87)
               decoration: InputDecoration(
                 border: InputBorder.none,
                 hintText: hintText,
+                hintStyle: isDarkMode
+                    ? StyleManager.hintTextStyleDarkMode
+                    : StyleManager.hintTextStyleLightMode,
               ),
             ),
           ),
