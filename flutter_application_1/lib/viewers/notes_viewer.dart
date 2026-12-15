@@ -29,8 +29,8 @@ class NotesViewer extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: isDark
-            ? const Color.fromARGB(255, 35, 35, 35)
-            : const Color.fromARGB(255, 232, 232, 232),
+            ? StyleManager.darkModeContainer
+            : StyleManager.lightModeContainer,
         borderRadius: BorderRadius.circular(SizeManager.large),
       ),
       padding: const EdgeInsets.all(cardPadding),

@@ -63,4 +63,7 @@ class StyleManager {
     color: const Color.fromARGB(255, 179, 179, 179),
     fontSize: 14,
   );
+
+  static final darkModeContainer = const Color.fromARGB(255, 35, 35, 35);
+  static final lightModeContainer = const Color.fromARGB(255, 232, 232, 232);
 }

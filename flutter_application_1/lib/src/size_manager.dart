@@ -15,4 +15,6 @@ class SizeManager {
   static const double large = 24;
   static const double stackTileSide = 30;
   static const borderWidth = 2;
+
+  static const emailInputHeight = 50.0;
 }
