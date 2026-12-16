@@ -1,3 +1,4 @@
+import 'package:flutter_application_1/src/threshold_page_scroll_physics.dart';
 import 'package:flutter_lazy_load_web/flutter_lazy_load_web.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/buttons/extended_dark_switch.dart';
@@ -104,7 +105,11 @@ class _MainAppState extends ConsumerState<MainApp> {
                       child: PageView(
                         controller: _pageController,
                         scrollDirection: Axis.horizontal,
-                        // PageView -> Provider (user swipes)
+                        physics: const ThresholdPageScrollPhysics(
+                          parent: PageScrollPhysics(),
+                          threshold:
+                              60.0, // tune this: logical pixels of drag required
+                        ),
                         onPageChanged: (index) {
                           ref.read(tabIndex.notifier).state = index;
                           _preloadAdjacent(index);

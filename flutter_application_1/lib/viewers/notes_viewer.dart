@@ -8,16 +8,25 @@ import 'package:flutter_application_1/src/style_manager.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class NotesViewer extends ConsumerWidget {
-  const NotesViewer({super.key});
+  const NotesViewer({
+    super.key,
+    required this.path,
+    required this.subject,
+    required this.tags,
+  });
+
+  final String path;
+  final String subject;
+  final List<String> tags;
 
   static const double cardPadding = SizeManager.small;
   static const double cardWidth = SizeManager.large * 13;
 
-  static const List<String> tags = [
-    "# QM",
-    "# Introduction",
-    "# Undergraduate",
-  ];
+  /// Derive title from path: strip directory and .pdf extension.
+  String get _title {
+    final fileName = path.split('/').last;
+    return fileName.replaceAll(RegExp(r'\.pdf$', caseSensitive: false), '');
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,7 +49,7 @@ class NotesViewer extends ConsumerWidget {
           SizedBox(
             width: cardWidth * 0.3,
             height: cardWidth / 2,
-            child: NoteThumbnail(documentWidth: cardWidth * 0.3),
+            child: NoteThumbnail(documentPath: path),
           ),
           SizedBox(width: SizeManager.small),
           Expanded(
@@ -49,14 +58,14 @@ class NotesViewer extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Introduction to Quantum Mechanics.pdf",
+                  '$_title.pdf',
                   softWrap: true,
                   style: isDark
                       ? StyleManager.noteTitleDarkMode
                       : StyleManager.noteTitleLightMode,
                 ),
                 Text(
-                  "Subject: Physics",
+                  'Subject: $subject',
                   style: isDark
                       ? StyleManager.noteDescriptionDarkMode
                       : StyleManager.noteDescriptionLightMode,
