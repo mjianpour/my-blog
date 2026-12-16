@@ -76,7 +76,7 @@ class _NotesState extends State<Notes> with AutomaticKeepAliveClientMixin {
                     .toList(),
               ),
             ),
-            SizedBox(height: SizeManager.large),
+            SizedBox(height: SizeManager.large * 4),
           ],
         );
       },

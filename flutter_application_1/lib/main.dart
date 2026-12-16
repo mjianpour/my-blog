@@ -1,3 +1,4 @@
+import 'package:flutter_application_1/src/color_manager.dart';
 import 'package:flutter_application_1/src/threshold_page_scroll_physics.dart';
 import 'package:flutter_lazy_load_web/flutter_lazy_load_web.dart';
 import 'package:flutter/material.dart';
@@ -72,6 +73,38 @@ class _MainAppState extends ConsumerState<MainApp> {
     }
   }
 
+  /// The two switches. Positioned by the caller via `Positioned`.
+  Widget _buildSwitches(BoxConstraints constraints) {
+    final isSmall = constraints.maxWidth < SizeManager.smallScreenWidth;
+
+    // Small screens: LanguageSwitcher + DarkModeSwitch side-by-side at bottom-right.
+    if (isSmall) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          LanguageSwitcher(languageSwitcherWidth: SizeManager.topBarHeight),
+          const SizedBox(width: SizeManager.small),
+          const Padding(
+            padding: EdgeInsets.only(
+              top: SizeManager.globalVerticalPadding,
+              right: SizeManager.globalVerticalPadding,
+              bottom: SizeManager.globalVerticalPadding,
+            ),
+            child: DarkModeSwitch(),
+          ),
+        ],
+      );
+    }
+
+    // Wide screens: only DarkModeSwitch at bottom-right (LanguageSwitcher
+    // lives in the TopBar area — see note below).
+    return const Padding(
+      padding: EdgeInsets.all(SizeManager.globalVerticalPadding * 1.5),
+      child: DarkModeSwitch(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Provider -> PageView (instant jump, no sliding)
@@ -80,109 +113,113 @@ class _MainAppState extends ConsumerState<MainApp> {
     });
 
     final isDark = ref.watch(isDarkMode);
+
     return LayoutBuilder(
       builder: (context, constraints) {
+        final isSmall = constraints.maxWidth < SizeManager.smallScreenWidth;
+
         return MaterialApp(
           theme: isDark
               ? ThemeData(
-                  scaffoldBackgroundColor: const Color.fromARGB(255, 0, 6, 10),
+                  scaffoldBackgroundColor: ColorManager.appDarkBackground,
                 )
               : ThemeData(
-                  scaffoldBackgroundColor: const Color.fromARGB(
-                    255,
-                    245,
-                    245,
-                    245,
+                  scaffoldBackgroundColor: ColorManager.appLightBackground,
+                ),
+          // Hoist TopBar + both switches above the Navigator so pushed
+          // routes (e.g. PdfPreview) render UNDER them.
+          builder: (context, child) {
+            return Stack(
+              children: [
+                // Navigator + all routes, under everything.
+                child!,
+
+                // TopBar pinned to the top.
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: SafeArea(
+                    bottom: false,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          left: SizeManager.medium,
+                          right: SizeManager.medium,
+                          top: SizeManager.globalVerticalPadding,
+                        ),
+                        child: const TopBar(),
+                      ),
+                    ),
                   ),
                 ),
-          home: Scaffold(
-            body: Stack(
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: PageView(
-                        controller: _pageController,
-                        scrollDirection: Axis.horizontal,
-                        physics: const ThresholdPageScrollPhysics(
-                          parent: PageScrollPhysics(),
-                          threshold:
-                              60.0, // tune this: logical pixels of drag required
+
+                // On wide screens, LanguageSwitcher goes at the right of the
+                // top bar (just below/next to TopBar). On small screens it
+                // stays at the bottom next to the dark mode switch.
+                if (!isSmall)
+                  Positioned(
+                    top: 0,
+                    right: SizeManager.medium,
+                    child: SafeArea(
+                      bottom: false,
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            top: SizeManager.globalVerticalPadding,
+                          ),
+                          child: LanguageSwitcher(
+                            languageSwitcherWidth: SizeManager.topBarHeight,
+                          ),
                         ),
-                        onPageChanged: (index) {
-                          ref.read(tabIndex.notifier).state = index;
-                          _preloadAdjacent(index);
-                        },
-                        children: [
-                          DeferredWidget(
-                            resume.loadLibrary,
-                            () => SingleChildScrollView(
-                              child: resume.ResumePage(),
-                            ),
-                          ),
-                          DeferredWidget(
-                            notes.loadLibrary,
-                            () => SingleChildScrollView(child: notes.Notes()),
-                          ),
-                          DeferredWidget(
-                            projects.loadLibrary,
-                            () => projects.Projects(),
-                          ),
-                          DeferredWidget(
-                            contact_me.loadLibrary,
-                            () => contact_me.ContactMe(),
-                          ),
-                        ],
                       ),
                     ),
-                  ],
+                  ),
+
+                // Dark mode switch pinned to bottom-right. On small screens
+                // the LanguageSwitcher sits just to its left.
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: SafeArea(
+                    top: false,
+                    left: false,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: _buildSwitches(constraints),
+                    ),
+                  ),
                 ),
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: SizeManager.medium,
-                        right: SizeManager.medium,
-                        top: SizeManager.globalVerticalPadding,
-                      ),
-                      child: TopBar(),
-                    ),
-                    Expanded(child: Container(height: double.infinity)),
-                    constraints.maxWidth < SizeManager.smallScreenWidth
-                        ? Row(
-                            children: [
-                              Expanded(
-                                child: Container(width: double.infinity),
-                              ),
-                              LanguageSwitcher(
-                                languageSwitcherWidth: SizeManager.topBarHeight,
-                              ),
-                              SizedBox(width: SizeManager.small),
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  top: SizeManager.globalVerticalPadding,
-                                  right: SizeManager.globalVerticalPadding,
-                                  bottom: SizeManager.globalVerticalPadding,
-                                ),
-                                child: DarkModeSwitch(),
-                              ),
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              Expanded(
-                                child: Container(width: double.infinity),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(
-                                  SizeManager.globalVerticalPadding * 1.5,
-                                ),
-                                child: const DarkModeSwitch(),
-                              ),
-                            ],
-                          ),
-                  ],
+              ],
+            );
+          },
+          home: Scaffold(
+            body: PageView(
+              controller: _pageController,
+              scrollDirection: Axis.horizontal,
+              physics: const ThresholdPageScrollPhysics(
+                parent: PageScrollPhysics(),
+                threshold: 60.0, // logical pixels of drag required
+              ),
+              onPageChanged: (index) {
+                ref.read(tabIndex.notifier).state = index;
+                _preloadAdjacent(index);
+              },
+              children: [
+                DeferredWidget(
+                  resume.loadLibrary,
+                  () => SingleChildScrollView(child: resume.ResumePage()),
+                ),
+                DeferredWidget(
+                  notes.loadLibrary,
+                  () => SingleChildScrollView(child: notes.Notes()),
+                ),
+                DeferredWidget(projects.loadLibrary, () => projects.Projects()),
+                DeferredWidget(
+                  contact_me.loadLibrary,
+                  () => contact_me.ContactMe(),
                 ),
               ],
             ),

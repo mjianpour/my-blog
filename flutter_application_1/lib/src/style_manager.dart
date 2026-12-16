@@ -36,14 +36,20 @@ class StyleManager {
     color: Colors.black,
   );
 
-  static const topBarTabLight = TextStyle(fontSize: 15, color: Colors.black);
+  static const topBarTabLight = TextStyle(
+    decoration: TextDecoration.none,
+    fontSize: 15,
+    color: Colors.black,
+  );
   static const topBarTabDark = TextStyle(
+    decoration: TextDecoration.none,
     fontSize: 15,
     color: Color.fromARGB(255, 248, 248, 248),
   );
 
   static final topBarIconSelected = const Color.fromARGB(255, 12, 0, 230);
   static final topBarTabSelected = TextStyle(
+    decoration: TextDecoration.none,
     fontSize: 15,
     color: const Color.fromARGB(255, 12, 0, 230),
   );
