@@ -4,11 +4,14 @@ import 'package:flutter_application_1/providers/theme_provider.dart';
 import 'package:flutter_application_1/src/color_manager.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
 import 'package:flutter_application_1/src/style_manager.dart';
+import 'package:flutter_application_1/website_pages/contact_me.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class ArticleViewer extends ConsumerWidget {
-  const ArticleViewer({super.key});
+  const ArticleViewer({super.key, this.isSmallScreen = false});
+
+  final bool isSmallScreen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -17,7 +20,16 @@ class ArticleViewer extends ConsumerWidget {
         for (Map item in myResumeArticle)
           Component(item: item, ref: ref).buildComponent(),
 
-        SizedBox(height: SizeManager.large),
+        SizedBox(height: SizeManager.large * 1.5),
+
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: isSmallScreen ? 0 : SizeManager.large,
+          ),
+          child: ContactMePagefields(isDark: ref.watch(isDarkMode)),
+        ),
+
+        SizedBox(height: SizeManager.large * 4),
       ],
     );
   }

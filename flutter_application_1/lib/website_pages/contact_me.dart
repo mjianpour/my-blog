@@ -17,83 +17,113 @@ class _ContactMeState extends ConsumerState<ContactMe> {
   @override
   Widget build(BuildContext context) {
     final isDark = ref.watch(isDarkMode);
-    return Center(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final double maxWidth = constraints.maxWidth;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final base = (constraints.maxWidth * 0.07).clamp(24.0, 360.0);
 
-          // Base padding scales with width, then a multiplier is applied
-          // per breakpoint. The final value is clamped so it never exceeds
-          // a sane upper bound on very wide screens.
-          final double basePadding = maxWidth * 0.07;
+        // 1) page-level padding, identical to ResumePage
+        EdgeInsets pagePadding;
+        if (constraints.maxWidth > SizeManager.largeScreenWidth) {
+          pagePadding = EdgeInsets.symmetric(horizontal: base * 3.0);
+        } else if (constraints.maxWidth > SizeManager.smallScreenWidth) {
+          pagePadding = EdgeInsets.symmetric(horizontal: base * 1.2);
+        } else {
+          pagePadding = EdgeInsets.symmetric(horizontal: base);
+        }
 
-          final double multiplier;
-          if (maxWidth > SizeManager.largeScreenWidth) {
-            multiplier = 4.0;
-          } else if (maxWidth > SizeManager.smallScreenWidth) {
-            multiplier = 1.2;
-          } else {
-            multiplier = 1.0;
-          }
+        // 2) ArticleViewer's inner wrapper: SizeManager.large unless small screen
+        final isSmallScreen =
+            constraints.maxWidth <= SizeManager.smallScreenWidth;
+        final innerPadding = EdgeInsets.symmetric(
+          horizontal: isSmallScreen ? 0 : SizeManager.large,
+        );
 
-          final double horizontalPadding = (basePadding * multiplier).clamp(
-            24.0,
-            360.0,
-          );
+        final form = Padding(
+          padding: innerPadding,
+          child: ContactMePagefields(isDark: isDark),
+        );
 
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(height: SizeManager.large),
-                TextInputWidget(
-                  isDarkMode: isDark,
-                  leftText: "From: ",
-                  hintText: "someone@example.com",
-                ),
-                const SizedBox(height: SizeManager.medium),
-                TextInputWidget(
-                  isDarkMode: isDark,
-                  leftText: "To:     ",
-                  hintText: "jianpourmohamadjavad@gmail.com",
-                ),
-                const SizedBox(height: SizeManager.medium),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: 200,
-                    maxHeight: 400,
+        // keep the vertical centering you had for small screens
+        return Padding(
+          padding: pagePadding,
+          child: Column(
+            children: [
+              Expanded(child: Container(height: double.infinity)),
+              form,
+              Expanded(child: Container(height: double.infinity)),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class ContactMePagefields extends StatelessWidget {
+  const ContactMePagefields({super.key, required this.isDark});
+
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: SizeManager.large * 2),
+        TextInputWidget(
+          isDarkMode: isDark,
+          leftText: "From: ",
+          hintText: "someone@example.com",
+        ),
+        const SizedBox(height: SizeManager.medium),
+        TextInputWidget(
+          isDarkMode: isDark,
+          leftText: "To:     ",
+          hintText: "jianpourmohamadjavad@gmail.com",
+        ),
+        const SizedBox(height: SizeManager.medium),
+        Container(
+          width: SizeManager.largeScreenWidth,
+          decoration: BoxDecoration(
+            color: isDark
+                ? StyleManager.darkModeContainer
+                : StyleManager.lightModeContainer,
+            borderRadius: BorderRadius.circular(SizeManager.medium),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 200, maxHeight: 400),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 200, maxHeight: 400),
+              child: TextField(
+                textAlignVertical: TextAlignVertical.top,
+                style: isDark
+                    ? StyleManager.hintTextStyleDarkMode
+                    : StyleManager.hintTextStyleLightMode,
+                decoration: InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: SizeManager.medium,
+                    vertical: SizeManager.medium,
                   ),
-                  child: TextField(
-                    maxLines: null,
-                    expands: true,
-                    textAlignVertical: TextAlignVertical.top,
-                    decoration: InputDecoration(
-                      hintText: "Type your message here...",
-                      hintStyle: isDark
-                          ? StyleManager.hintTextStyleDarkMode
-                          : StyleManager.hintTextStyleLightMode,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(SizeManager.medium),
-                      ),
-                    ),
-                  ),
+                  hintText: "Type your message here...",
+                  hintStyle: isDark
+                      ? StyleManager.hintTextStyleDarkMode
+                      : StyleManager.hintTextStyleLightMode,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  focusedErrorBorder: InputBorder.none,
                 ),
-                const SizedBox(height: SizeManager.medium),
-                Row(
-                  children: [
-                    Expanded(
-                      child: const SizedBox(),
-                    ), // Spacer to push the button to the right
-                    SendButton(),
-                  ],
-                ),
-                const SizedBox(height: SizeManager.large),
-              ],
+              ),
             ),
-          );
-        },
-      ),
+          ),
+        ),
+        const SizedBox(height: SizeManager.medium),
+        const SizedBox(), // Spacer to push the button to the right
+        Align(alignment: Alignment.centerRight, child: SendButton()),
+        const SizedBox(height: SizeManager.large),
+      ],
     );
   }
 }

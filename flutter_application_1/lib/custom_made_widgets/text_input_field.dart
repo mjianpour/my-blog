@@ -28,7 +28,10 @@ class TextInputWidget extends StatelessWidget {
       child: Row(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: SizeManager.medium),
+            padding: EdgeInsets.only(
+              left: SizeManager.medium,
+              right: SizeManager.small,
+            ),
             child: Text(
               leftText,
               style: isDarkMode

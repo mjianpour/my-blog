@@ -14,29 +14,22 @@ class _ResumePageState extends State<ResumePage> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final horizontalPadding = (constraints.maxWidth * 0.07).clamp(
-          24.0,
-          360.0,
-        );
-        if (constraints.maxWidth > SizeManager.smallScreenWidth) {
+        final base = (constraints.maxWidth * 0.07).clamp(24.0, 360.0);
+
+        if (constraints.maxWidth > SizeManager.largeScreenWidth) {
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: horizontalPadding * 1.2,
-              ),
-              child: const ArticleViewer(),
-            ),
+            padding: EdgeInsets.symmetric(horizontal: base * 3.0),
+            child: const ArticleViewer(),
           );
-        } else if (constraints.maxWidth > SizeManager.largeScreenWidth) {
+        } else if (constraints.maxWidth > SizeManager.smallScreenWidth) {
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding * 3.0),
-            child: ArticleViewer(),
+            padding: EdgeInsets.symmetric(horizontal: base * 1.2),
+            child: const ArticleViewer(),
           );
         } else {
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: ArticleViewer(),
+            padding: EdgeInsets.symmetric(horizontal: base),
+            child: const ArticleViewer(isSmallScreen: true),
           );
         }
       },
