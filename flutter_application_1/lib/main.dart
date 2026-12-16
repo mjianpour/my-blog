@@ -73,15 +73,14 @@ class _MainAppState extends ConsumerState<MainApp> {
     }
   }
 
-  /// The two switches. Positioned by the caller via `Positioned`.
-  Widget _buildSwitches(BoxConstraints constraints) {
-    final isSmall = constraints.maxWidth < SizeManager.smallScreenWidth;
-
-    // Small screens: LanguageSwitcher + DarkModeSwitch side-by-side at bottom-right.
+  /// Bottom-right controls.
+  /// - Small screens: [LanguageSwitcher] (small) + [DarkModeSwitch].
+  /// - Large screens: only [DarkModeSwitch].
+  /// Exactly one of these is ever built, so nothing is duplicated.
+  Widget _buildBottomControls(bool isSmall) {
     if (isSmall) {
       return Row(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           LanguageSwitcher(languageSwitcherWidth: SizeManager.topBarHeight),
           const SizedBox(width: SizeManager.small),
@@ -97,8 +96,6 @@ class _MainAppState extends ConsumerState<MainApp> {
       );
     }
 
-    // Wide screens: only DarkModeSwitch at bottom-right (LanguageSwitcher
-    // lives in the TopBar area — see note below).
     return const Padding(
       padding: EdgeInsets.all(SizeManager.globalVerticalPadding * 1.5),
       child: DarkModeSwitch(),
@@ -126,12 +123,13 @@ class _MainAppState extends ConsumerState<MainApp> {
               : ThemeData(
                   scaffoldBackgroundColor: ColorManager.appLightBackground,
                 ),
-          // Hoist TopBar + both switches above the Navigator so pushed
-          // routes (e.g. PdfPreview) render UNDER them.
+          // Everything that must stay visible above pushed routes
+          // (TopBar, language switcher, dark mode switch) lives here,
+          // in a Stack above the Navigator.
           builder: (context, child) {
             return Stack(
               children: [
-                // Navigator + all routes, under everything.
+                // Navigator + all routes, underneath.
                 child!,
 
                 // TopBar pinned to the top.
@@ -155,31 +153,8 @@ class _MainAppState extends ConsumerState<MainApp> {
                   ),
                 ),
 
-                // On wide screens, LanguageSwitcher goes at the right of the
-                // top bar (just below/next to TopBar). On small screens it
-                // stays at the bottom next to the dark mode switch.
-                if (!isSmall)
-                  Positioned(
-                    top: 0,
-                    right: SizeManager.medium,
-                    child: SafeArea(
-                      bottom: false,
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            top: SizeManager.globalVerticalPadding,
-                          ),
-                          child: LanguageSwitcher(
-                            languageSwitcherWidth: SizeManager.topBarHeight,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                // Dark mode switch pinned to bottom-right. On small screens
-                // the LanguageSwitcher sits just to its left.
+                // Bottom-right controls: dark mode switch always,
+                // language switcher only on small screens (to its left).
                 Positioned(
                   right: 0,
                   bottom: 0,
@@ -188,7 +163,7 @@ class _MainAppState extends ConsumerState<MainApp> {
                     left: false,
                     child: Material(
                       type: MaterialType.transparency,
-                      child: _buildSwitches(constraints),
+                      child: _buildBottomControls(isSmall),
                     ),
                   ),
                 ),
