@@ -16,53 +16,28 @@ class _NotesState extends State<Notes> with AutomaticKeepAliveClientMixin {
   static const _notes = [
     (
       path: 'assets/pdfs/sample.pdf',
+      subject: 'Academic Resume',
+      tags: ['# Resume', '# Academic', '# Undergraduate'],
+    ),
+    (
+      path: 'assets/pdfs/app 2.pdf',
       subject: 'Physics',
       tags: ['# QM', '# Introduction', '# Undergraduate'],
     ),
     (
-      path: 'assets/pdfs/sample.pdf',
+      path: 'assets/pdfs/Concepts In Thermal Physics - Blundell .pdf',
+      subject: 'Physics',
+      tags: ['# Thermodynamics', '# Introduction', '# Undergraduate'],
+    ),
+    (
+      path: 'assets/pdfs/Gasiorowicz - Quantum Physics 3rd Ed.pdf',
       subject: 'Physics',
       tags: ['# QM', '# Introduction', '# Undergraduate'],
     ),
     (
-      path: 'assets/pdfs/sample.pdf',
+      path: 'assets/pdfs/Relativity final version 6.pdf',
       subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
-    ),
-    (
-      path: 'assets/pdfs/sample.pdf',
-      subject: 'Physics',
-      tags: ['# QM', '# Introduction', '# Undergraduate'],
+      tags: ['# Relativity', '# Note', '# Undergraduate'],
     ),
   ];
 
