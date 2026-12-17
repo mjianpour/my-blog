@@ -13,8 +13,8 @@ class MyBackButton extends StatelessWidget {
     return GestureDetector(
       onTap: () => Navigator.pop(context),
       child: Container(
-        width: SizeManager.topBarHeight * 0.9,
-        height: SizeManager.topBarHeight * 0.9,
+        width: SizeManager.topBarHeight,
+        height: SizeManager.topBarHeight,
         decoration: BoxDecoration(
           color: isDark
               ? StyleManager.darkModeContainer

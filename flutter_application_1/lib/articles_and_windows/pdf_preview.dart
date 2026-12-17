@@ -62,7 +62,7 @@ class PdfPack extends StatelessWidget {
           width: double.infinity,
         ),
         MyBackButton(isDark: isDark),
-        SizedBox(height: SizeManager.globalVerticalPadding),
+        SizedBox(height: SizeManager.globalVerticalPadding * 0.7),
         Expanded(
           // ← wrap in Expanded
           child: Container(
