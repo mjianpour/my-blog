@@ -124,7 +124,7 @@ class TopBarContainer extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Icons.picture_as_pdf_rounded,
+                        Icons.library_books,
                         color: tabPage == 1
                             ? StyleManager.topBarIconSelected
                             : (isDark
