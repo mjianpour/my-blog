@@ -61,7 +61,35 @@ class PdfPack extends StatelessWidget {
               SizeManager.globalVerticalPadding * 2 + SizeManager.topBarHeight,
           width: double.infinity,
         ),
-        MyBackButton(isDark: isDark),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            MyBackButton(isDark: isDark),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                fixedSize: const Size(
+                  SizeManager.topBarHeight * 3.7,
+                  SizeManager.topBarHeight * 0.7,
+                ),
+                backgroundColor:
+                    StyleManager.topBarIconSelected, // background color
+                foregroundColor: Colors.white, // text/icon color
+              ),
+              onPressed: () {
+                // Logic executed when pressed
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.download_rounded),
+                  const SizedBox(width: SizeManager.small),
+                  const Text('Download File', style: TextStyle(fontSize: 16)),
+                ],
+              ),
+            ),
+          ],
+        ),
         SizedBox(height: SizeManager.globalVerticalPadding * 0.7),
         Expanded(
           // ← wrap in Expanded
