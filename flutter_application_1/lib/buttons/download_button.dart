@@ -1,38 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/articles_and_windows/pdf_preview.dart';
+import 'package:flutter_application_1/providers/theme_provider.dart';
 import 'package:flutter_application_1/src/size_manager.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class NoteDownloadButton extends StatefulWidget {
-  const NoteDownloadButton({super.key, required this.isDark});
+class NoteDownloadButton extends ConsumerWidget {
+  const NoteDownloadButton({super.key, required this.documentPath});
 
-  final bool isDark;
+  final String documentPath;
 
   @override
-  State<NoteDownloadButton> createState() => _NoteDownloadButtonState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isDark = ref.watch(isDarkMode);
 
-class _NoteDownloadButtonState extends State<NoteDownloadButton> {
-  @override
-  Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       height: SizeManager.large * 1.5,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: widget.isDark
-              ? Color.fromARGB(255, 188, 188, 188)
-              : Color.fromARGB(255, 54, 54, 54), // background color
-          foregroundColor: Colors.white, // text/icon color
+          backgroundColor: isDark
+              ? const Color.fromARGB(255, 188, 188, 188)
+              : const Color.fromARGB(255, 54, 54, 54),
+          foregroundColor: Colors.white,
         ),
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => PdfPreview()),
+            MaterialPageRoute(
+              builder: (_) => PdfPreview(documentPath: documentPath),
+            ),
           );
         },
         child: Text(
-          "Download & Preview",
-          style: TextStyle(color: widget.isDark ? Colors.black : Colors.white),
+          'Download & Preview',
+          style: TextStyle(color: isDark ? Colors.black : Colors.white),
         ),
       ),
     );
