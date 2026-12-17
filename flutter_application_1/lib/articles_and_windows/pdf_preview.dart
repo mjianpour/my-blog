@@ -62,7 +62,7 @@ class PdfPack extends StatelessWidget {
           width: double.infinity,
         ),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             MyBackButton(isDark: isDark),
